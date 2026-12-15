@@ -16,7 +16,7 @@
                     @endif
 
                     <div class="item-form-field">
-                      <label for="name">仕入先名</label>
+                      <label for="name">仕入先名 <span class="required-mark">＊</span></label>
                       <div class="item-form-control">
                         <input type="text" id="name" name="name" value="{{ old('name', $supplier?->name) }}">
                         @error('name')
