@@ -93,12 +93,18 @@
                                   <tbody id="stock-items-body">
                                     @foreach ($items as $item)
                                         <tr @class(['low-stock-row' => $item->stock <= $item->reorder_point])>
-                                          <td>no image</td>
+                                          <td>
+                                            @if ($item->image_path)
+                                              <img class="item-list-image" src="{{ asset('storage/' . $item->image_path) }}" alt="{{ $item->name }}">
+                                            @else
+                                              no image
+                                            @endif
+                                          </td>
                                           <td>{{$item->item_code}}</td>
-                                          <td>{{$item->name}}</td>
+                                          <td><a class="item-name-link" href="{{ route('items.show', $item) }}">{{ $item->name }}</a></td>
                                           <td>{{$item->category->name}}</td>
                                           <td>{{$item->supplier->name}}</td>
-                                          <td>{{$item->price}}</td>
+                                          <td>{{ number_format($item->price) }}円</td>
                                           <td class="stock-count">
                                             @if($item->stock <= $item->reorder_point)
                                             <span class="stock-warning">⚠</span>

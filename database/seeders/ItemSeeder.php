@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Item;
 use App\Models\Category;
@@ -46,20 +45,20 @@ class ItemSeeder extends Seeder
     ['item_code' => 'ITM-0028', 'name' => '掃除用洗剤', 'price' => 350, 'category' => '清掃用品'],
 ];
 
-     foreach ($items as $item) {
-    // カテゴリを省略した既存の商品は文房具として扱う。
-    $category = Category::where('name', $item['category'] ?? '文房具')->firstOrFail();
-    // 仕入先を省略した商品は株式会社aとして扱う。
-    $supplier = Supplier::where('name', $item['supplier'] ?? '株式会社a')->firstOrFail();
-    Item::firstOrCreate(
-        ['item_code' => $item['item_code']],
-        [
-            'name' => $item['name'],
-            'category_id' => $category->id,
-            'supplier_id' => $supplier->id,
-            'price' => $item['price'],
-        ]
-    );
-}
+        foreach ($items as $item) {
+            // カテゴリを省略した既存の商品は文房具として扱う。
+            $category = Category::where('name', $item['category'] ?? '文房具')->firstOrFail();
+            // 仕入先を省略した商品は株式会社aとして扱う。
+            $supplier = Supplier::where('name', $item['supplier'] ?? '株式会社a')->firstOrFail();
+            Item::firstOrCreate(
+                ['item_code' => $item['item_code']],
+                [
+                    'name' => $item['name'],
+                    'category_id' => $category->id,
+                    'supplier_id' => $supplier->id,
+                    'price' => $item['price'],
+                ]
+            );
+        }
     }
 }

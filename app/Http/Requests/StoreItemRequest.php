@@ -35,7 +35,7 @@ class StoreItemRequest extends FormRequest
     {
 
         return [
-            'item_code' =>'required|string|max:20|unique:items,item_code',
+            'item_code' =>'required|string|max:20|unique:items,item_code|regex:/\AITM-[0-9]{4}\z/',
             'name' => 'required|string|max:100',
             'category_id' =>'required|integer|exists:categories,id',
             'supplier_id' => 'required|integer|exists:suppliers,id',
@@ -46,12 +46,27 @@ class StoreItemRequest extends FormRequest
         ];
     }
 
+     public function attributes(): array
+    {
+        return [
+            'item_code' =>'商品コード',
+            'name' => '商品名',
+            'category_id' =>'カテゴリ',
+            'supplier_id' => '仕入先',
+            'price'=>'単価',
+            'reorder_point' =>'発注点',
+            'description' =>'説明',
+            'image_path' => '商品画像',
+        ];
+    }
+
     public function messages(): array
     {
         return [
             'item_code.required' => '商品コードは必須です。',
             'item_code.string' => '商品コードは文字列です。',
             'item_code.max' => '商品コードは20文字以内です。',
+            'item_code.regex' => '商品コードは4桁の数字で入力してください。',
             'item_code.unique' => 'この商品コードは既に使用されています。',
             'name.required' => '商品名は必須です。',
             'name.string' => '商品名は文字列です。',

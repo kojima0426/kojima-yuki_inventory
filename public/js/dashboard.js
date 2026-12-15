@@ -1,13 +1,15 @@
-console.log('dashboard.jsを読み込みました');
-
-
 const tbody = document.getElementById('stock-alert-body');
 const button = document.getElementById('refresh-stock-alerts');
 button.addEventListener('click', loadStockAlerts);
 
 function loadStockAlerts() {
     fetch('/api/items?low_stock=1')
-      .then(response => response.json())
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Failed to load stock alerts');
+        }
+        return response.json();
+      })
       .then(data => {
         tbody.replaceChildren();
          if (data.data.length === 0) {
@@ -26,7 +28,11 @@ function loadStockAlerts() {
           row.append(codeCell);
 
           const nameCell = document.createElement('td');
-          nameCell.textContent = item.name;
+          const nameLink = document.createElement('a');
+          nameLink.className = 'item-name-link';
+          nameLink.href = tbody.dataset.itemUrl.replace('__ITEM_ID__', encodeURIComponent(item.id));
+          nameLink.textContent = item.name;
+          nameCell.append(nameLink);
           row.append(nameCell);
 
           const categoryCell = document.createElement('td');
@@ -55,7 +61,13 @@ function loadStockAlerts() {
 
           tbody.append(row);
         });
-    });
+      })
+      .catch(() => {
+        tbody.replaceChildren();
+        const messageCell = tbody.insertRow().insertCell();
+        messageCell.colSpan = 6;
+        messageCell.textContent = '在庫情報の取得に失敗しました';
+      });
 }
 
 loadStockAlerts();

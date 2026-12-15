@@ -34,7 +34,7 @@
                                             @endif
                                           </td>
                                           <td>{{$stockMovement->item->item_code}}</td>
-                                          <td>{{$stockMovement->item->name}}</td>
+                                          <td><a class="item-name-link" href="{{ route('items.show', $stockMovement->item) }}">{{ $stockMovement->item->name }}</a></td>
                                           <td>{{$stockMovement->quantity}}</td>
                                           <td>{{$stockMovement->user->name}}</td>
                                           <td>{{$stockMovement->note}}</td>

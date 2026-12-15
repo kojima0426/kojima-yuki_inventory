@@ -27,6 +27,13 @@ class StoreCategoryRequest extends FormRequest
         ];
     }
 
+     public function attributes(): array
+    {
+        return [
+            'name' =>'カテゴリ名',
+        ];
+    }
+
     public function messages(): array
     {
         return [

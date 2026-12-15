@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Supplier;
 
@@ -15,8 +14,8 @@ class SupplierSeeder extends Seeder
     {
 
         Supplier::firstOrCreate(
-        ['name' => '株式会社a'],
-        [
+            ['name' => '株式会社a'],
+            [
             'phone' => '00-0000-0001',
             'email' => 'a@a.com',
             'address' => '東京都新宿区サンプル1-1',
@@ -24,8 +23,8 @@ class SupplierSeeder extends Seeder
         );
 
         Supplier::firstOrCreate(
-        ['name' => '株式会社b'],
-        [
+            ['name' => '株式会社b'],
+            [
             'phone' => '00-0000-0002',
             'email' => 'b@b.com',
             'address' => '東京都新宿区サンプル1-2',
@@ -33,8 +32,8 @@ class SupplierSeeder extends Seeder
         );
 
         Supplier::firstOrCreate(
-        ['name' => '株式会社c'],
-        [
+            ['name' => '株式会社c'],
+            [
             'phone' => '00-0000-0003',
             'email' => 'c@c.com',
             'address' => '東京都新宿区サンプル1-3',

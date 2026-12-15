@@ -33,7 +33,7 @@
                                     </tr>
                                 </thead>
 
-                                <tbody id="stock-alert-body">
+                                <tbody id="stock-alert-body" data-item-url="{{ route('items.show', ['item' => '__ITEM_ID__']) }}">
                                {{-- API 在庫アラート --}}
                                 </tbody>
 

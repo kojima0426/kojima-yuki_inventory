@@ -1,3 +1,18 @@
+# 在庫管理システム
+
+## 初期ユーザーのログイン情報
+
+Seederで作成されるローカル動作確認用のアカウント
+
+担当者 メールアドレス パスワード
+テスト担当者1 staff1@example.com password1234
+テスト担当者2 staff2@example.com password1234
+テスト担当者3 staff3@example.com password1234
+
+## 工夫したところ
+
+- カテゴリと仕入先は、それぞれ登録と編集で同じBladeを使い、タイトル・ボタンの文言・送信先を切り替えています。
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
@@ -64,4 +79,5 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
 # management

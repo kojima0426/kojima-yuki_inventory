@@ -24,11 +24,18 @@ class UpdateCategoryRequest extends FormRequest
     {
         return [
             'name' => [
-            'required',
-            'string',
-            'max:50',
-            Rule::unique('categories', 'name')->ignore($this->route('category')),
-],
+                        'required',
+                        'string',
+                        'max:50',
+                        Rule::unique('categories', 'name')->ignore($this->route('category')),
+                        ] ,
+        ];
+    }
+
+     public function attributes(): array
+    {
+        return [
+            'name' => 'カテゴリ名',
         ];
     }
 

@@ -23,13 +23,22 @@ class StoreStockMovementRequest extends FormRequest
     {
         return [
             'type' =>'required|in:in,out',
-            'quantity' => 'required|integer|min:1',
+            'quantity' => 'required|integer|min:1|max:9999',
             'note' => 'nullable|max:255|string',
         ];
 
     }
 
-     public function messages(): array
+    public function attributes(): array
+    {
+        return [
+            'type' =>'区分',
+            'quantity' => '数量',
+            'note' => 'メモ',
+        ];
+    }
+
+    public function messages(): array
     {
         return [
             'type.required' => '入出庫の選択は必須です。',

@@ -29,6 +29,16 @@ class StoreSupplierRequest extends FormRequest
         ];
     }
 
+     public function attributes(): array
+    {
+        return [
+            'name' => '仕入先名',
+            'phone' =>'電話番号',
+            'email' => 'メールアドレス',
+            'address'=>'住所',
+        ];
+    }
+
     public function messages(): array
     {
         return [

@@ -45,9 +45,9 @@ class RegisterController extends Controller
      *
      * @return \Illuminate\Contracts\Validation\Validator
      */
-    protected function validator(array $data)
+    protected function validator(array $registrationAttributes)
     {
-        return Validator::make($data, [
+        return Validator::make($registrationAttributes, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
@@ -59,12 +59,12 @@ class RegisterController extends Controller
      *
      * @return User
      */
-    protected function create(array $data)
+    protected function create(array $registrationAttributes)
     {
         return User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
+            'name' => $registrationAttributes['name'],
+            'email' => $registrationAttributes['email'],
+            'password' => Hash::make($registrationAttributes['password']),
         ]);
     }
 }

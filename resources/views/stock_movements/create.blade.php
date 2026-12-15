@@ -13,7 +13,7 @@
                     <div class="movement-item-summary">
                       <dl class="item-detail-list">
                         <dt>商品名</dt>
-                        <dd>:　{{$item->name}}</dd>
+                        <dd>:　{{ $item->item_code }}　{{ $item->name }}</dd>
 
                         <dt>現在の在庫数</dt>
                         <dd >:　{{$item->stock}}個</dd>
@@ -25,9 +25,14 @@
                     @csrf
                     <div class="stock-movements-form-field">
                       <span id="movement-type-label">区分 <span class="required-mark">＊</span></span>
-                      <div class="movement-type-options" role="group" aria-labelledby="movement-type-label">
+                      <div class="item-form-control">
+                        <div class="movement-type-options" role="group" aria-labelledby="movement-type-label">
                         <label><input type="radio" name="type" id="type_in" value="in" @checked(old('type') === 'in')>入庫</label>
                         <label><input type="radio" name="type" id="type_out" value="out" @checked(old('type') === 'out')>出庫</label>
+                        </div>
+                        @error('type')
+                          <p class="item-form-error">{{ $message }}</p>
+                        @enderror
                       </div>
                     </div>
 
@@ -53,7 +58,7 @@
                     </div>
 
                       <div class="create-button">
-                      <a href="{{ route('items.index') }}" class="items-clear">キャンセル</a>
+                      <a href="{{ route('items.show', $item->id) }}" class="items-clear">キャンセル</a>
                       <button type="submit" class="items-create">登録する</button>
                     </div>
 

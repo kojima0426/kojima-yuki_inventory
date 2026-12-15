@@ -8,5 +8,5 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::get('/items', [App\Http\Controllers\Api\ItemController::class, 'index'])
+Route::get('/items', [ItemController::class, 'index'])
     ->name('api.items.index');

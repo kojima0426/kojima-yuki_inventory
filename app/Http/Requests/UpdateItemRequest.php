@@ -34,6 +34,20 @@ class UpdateItemRequest extends FormRequest
 
     }
 
+     public function attributes(): array
+    {
+        return [
+            'name' => '商品名',
+            'category_id' =>'カテゴリ',
+            'supplier_id' => '仕入先',
+            'price'=>'単価',
+            'reorder_point' =>'発注点',
+            'description' =>'説明',
+            'image_path' => '商品画像',
+            'remove_image' => '商品画像の削除',
+        ];
+    }
+
     public function messages(): array
     {
         return [

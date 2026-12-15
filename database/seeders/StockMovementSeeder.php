@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\StockMovement;
 use App\Models\Item;
@@ -18,39 +17,39 @@ class StockMovementSeeder extends Seeder
     {
         DB::transaction(function () {
 
-        $items = Item::all();
-        $user = User::where('email', 'staff1@example.com')->firstOrFail();
+            $items = Item::all();
+            $user = User::where('email', 'staff1@example.com')->firstOrFail();
 
-        foreach ($items as $item) {
-        StockMovement::firstOrCreate(
-        [
+            foreach ($items as $item) {
+                StockMovement::firstOrCreate(
+                    [
         'item_id' => $item->id,
         'user_id' => $user->id,
         'type' => 'in',
         'quantity' => 10,
         ]
-        );
+                );
 
-        StockMovement::firstOrCreate(
-        [
+                StockMovement::firstOrCreate(
+                    [
         'item_id' => $item->id,
         'user_id' => $user->id,
         'type' => 'out',
         'quantity' => 3,
         ]
-        );
+                );
 
-        $incoming = StockMovement::where('item_id', $item->id)
-        ->where('type', 'in')
-        ->sum('quantity');
+                $incoming = StockMovement::where('item_id', $item->id)
+                ->where('type', 'in')
+                ->sum('quantity');
 
-        $outgoing = StockMovement::where('item_id', $item->id)
-        ->where('type', 'out')
-        ->sum('quantity');
+                $outgoing = StockMovement::where('item_id', $item->id)
+                ->where('type', 'out')
+                ->sum('quantity');
 
-        $item->stock = $incoming - $outgoing;
-        $item->save();
-        }
+                $item->stock = $incoming - $outgoing;
+                $item->save();
+            }
         });
     }
 }

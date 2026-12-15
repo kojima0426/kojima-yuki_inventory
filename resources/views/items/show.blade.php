@@ -11,6 +11,10 @@
                     </div>
                 </div>
 
+                @if (session('success'))
+                    <div class="alert alert-success" role="status">{{ session('success') }}</div>
+                @endif
+
                 <div class="card-body">
 
                   <div class="item-detail">
@@ -37,7 +41,7 @@
                       <dd>:　{{$item->supplier->name}}</dd>
 
                       <dt>単価</dt>
-                      <dd>:　{{$item->price}}</dd>
+                      <dd>:　{{ number_format($item->price) }}円</dd>
 
                       <dt>在庫数</dt>
                       <dd @class(['stock-warning' => $item->stock <= $item->reorder_point])>:　{{$item->stock}}個
