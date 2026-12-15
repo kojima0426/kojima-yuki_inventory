@@ -54,6 +54,9 @@
                       <div class="item-field-content">
                         <input type="text" name="note" id="note" value="{{old('note')}}">
                         <span class="item-form-note">例：定期発注分、営業部へ　など</span>
+                        @error('note')
+                          <p class="item-form-error">{{ $message }}</p>
+                        @enderror
                       </div>
                     </div>
 
