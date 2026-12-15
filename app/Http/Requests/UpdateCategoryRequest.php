@@ -32,7 +32,7 @@ class UpdateCategoryRequest extends FormRequest
         ];
     }
 
-     public function attributes(): array
+    public function attributes(): array
     {
         return [
             'name' => 'カテゴリ名',

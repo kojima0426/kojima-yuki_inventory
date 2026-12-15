@@ -23,19 +23,19 @@ class StoreSupplierRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:100',
-            'phone' =>'nullable|max:20|string|regex:/\A[0-9-]+\z/',
+            'phone' => 'nullable|max:20|string|regex:/\A[0-9-]+\z/',
             'email' => 'nullable|email',
-            'address'=>'nullable|max:255|string',
+            'address' => 'nullable|max:255|string',
         ];
     }
 
-     public function attributes(): array
+    public function attributes(): array
     {
         return [
             'name' => '仕入先名',
-            'phone' =>'電話番号',
+            'phone' => '電話番号',
             'email' => 'メールアドレス',
-            'address'=>'住所',
+            'address' => '住所',
         ];
     }
 

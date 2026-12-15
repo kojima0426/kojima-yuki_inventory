@@ -23,7 +23,7 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $stockMovements=StockMovement::with(['item', 'user'])->latest('created_at')->take(5)->get();
-        return view('home', ['stockMovements'=>$stockMovements]);
+        $stockMovements = StockMovement::with(['item', 'user'])->latest('created_at')->take(5)->get();
+        return view('home', ['stockMovements' => $stockMovements]);
     }
 }

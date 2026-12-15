@@ -22,7 +22,7 @@ class StoreStockMovementRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'type' =>'required|in:in,out',
+            'type' => 'required|in:in,out',
             'quantity' => 'required|integer|min:1|max:9999',
             'note' => 'nullable|max:255|string',
         ];
@@ -32,7 +32,7 @@ class StoreStockMovementRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'type' =>'区分',
+            'type' => '区分',
             'quantity' => '数量',
             'note' => 'メモ',
         ];
