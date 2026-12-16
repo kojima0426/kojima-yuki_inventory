@@ -10,9 +10,9 @@ async function loadStockAlerts() {
             throw new Error('Failed to load stock alerts');
         }
 
-        const data = await response.json();
+        const stockAlertResponse = await response.json();
         tbody.replaceChildren();
-        if (data.data.length === 0) {
+        if (stockAlertResponse.data.length === 0) {
             const row = document.createElement('tr');
             const messageCell = document.createElement('td');
             messageCell.colSpan = 6;
@@ -21,7 +21,7 @@ async function loadStockAlerts() {
             tbody.append(row);
         }
 
-        data.data.forEach(item => {
+        stockAlertResponse.data.forEach(item => {
             const row = document.createElement('tr');
             const codeCell = document.createElement('td');
             codeCell.textContent = item.item_code;
