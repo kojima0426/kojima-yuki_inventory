@@ -75,7 +75,7 @@ class ItemController extends Controller
             $itemAttributes['image_path'] = $path;
         }
 
-        $item = Item::create($itemAttributes);
+        Item::create($itemAttributes);
         return redirect()->route('items.index')->with('success', '商品が登録されました。');
     }
 
